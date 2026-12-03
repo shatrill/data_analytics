@@ -1,2 +1,9 @@
 # data_analytics
-course files
+5 Decision-Driven Business Questions for Encounter Chains & Clinical Care
+Linking encounter_id to previous_encounter_id across patient_id lets you trace multi-visit episodes—separating index admissions, 30-day readmissions, and multi-hop repeat chains—alongside vitals, prescriptions, length of stay, and billing:
+Discharge Vitals & 30-Day Readmission Risk: Among index encounters that link to a subsequent encounter_id within 30 days (previous_encounter_id chain) versus single non-readmitted encounters, how do final recorded vitals and length of stay differ by clinical condition, and which vital-sign thresholds should trigger a mandatory discharge-readiness hold or transition-care call?
+Prescription Changes Across Readmission Chains: When comparing prescriptions on an initial encounter against those on a linked 30-day readmission encounter for the same patient_id, how do medication adjustments, dosage/regimen shifts, or adherence gaps relate to repeat readmissions, and where should clinical pharmacist medication reconciliation be prioritized before discharge?
+Multi-Hop Repeat Encounters vs. One-Off Readmissions: How do clinical profiles (vitals, diagnoses, and initial length of stay) and cumulative billing differ between patients with a single 30-day readmission versus patients with 2 or more chained readmissions, and what criteria should enroll patients into intensive longitudinal care management?
+Time-to-Readmission & Care-Gap Windows: Across linked encounter pairs, how does the gap in days between prior discharge and subsequent admission vary by primary condition, vitals trajectory, and prescribed follow-up therapy, and which cohorts need outreach within 72 hours rather than 7 days after discharge?
+Episode Cost & Care-Model Prioritization: When summing billing amounts across complete previous_encounter_id chains versus standalone encounters, which clinical conditions and readmission pathways account for the largest share of avoidable multi-visit spend, and where does investing in post-discharge care coordination yield the highest financial and clinical return?
+
