@@ -1,9 +1,9 @@
-# 📊 NYS hospital inpatient discharge
+# 📊 NYS Hospital Inpatient Discharge — Sickle Cell Anemia (SPARCS 2010)
 **Author:** shatrill aki | **Course:** Data Analytics Foundation (CompTIA Data+) | **Status:** 🟡 In Progress
 
 ## 📑 Table of Contents
 1. [Project Overview & Business Problem](#1-project-overview--business-problem)
-2. [Dataset Description & Governance](#2-dataset-description--governance)
+2. [Dataset Description & Data Dictionary](#2-dataset-description--data-dictionary)
 3. [Key Business Questions](#3-key-business-questions)
 4. [Capstone Progress Tracker](#4-capstone-progress-tracker)
 5. [Tools & Technologies Used](#5-tools--technologies-used)
@@ -11,43 +11,45 @@
 7. [Executive Recommendations](#7-executive-recommendations)
 
 ## 1. Project Overview & Business Problem
-*(3 to 4 sentences: the business scenario, the decision-maker, and the decision this analysis informs.)*
+This capstone project analyzes inpatient hospital discharges for **Sickle Cell Anemia** using the **2010 New York State Hospital Inpatient Discharge (SPARCS De-Identified)** dataset (`hospital-inpatient-discharges-sparcs-de-identified-2010-1.csv`) in `Capstone_EDA.ipynb`. After filtering the statewide dataset to `CCS Diagnosis Description == "SICKLE CELL ANEMIA"` (**9,308 discharges**), the analysis examines how emergency department utilization, hospital costs versus charges, and age-group severity shape resource demand. These findings help hospital operations leaders and care-coordination teams plan ED staffing buffers, identify pricing or reimbursement blind spots, and target age-specific care management.
 
-## 2. Dataset Description & Governance
-* **Source:** [Dataset name and link]
-* **Dimensions:** [X rows x Y columns]
-* **Cleaning & Privacy Notes:** *(missing-value handling, date formats, and confirmation that no PII is exposed)*
+## 2. Dataset Description & Data Dictionary
+* **Source:** Kaggle via `kagglehub` (`thedevastator/2010-new-york-state-hospital-inpatient-discharge`) / NYS Health Data (Data.gov)
+* **Subset Dimensions:** **9,308 rows × 10 columns** (filtered from 38-column statewide SPARCS file to `CCS Diagnosis Description == "SICKLE CELL ANEMIA"`)
+* **Cleaning & Privacy Notes:** Dataset is fully de-identified (no PII exposed). `Length of Stay` is initially stored as `object` in pandas and must be converted to numeric before summary statistics and group comparisons. Check for missing values, zero/extreme values in `Total Costs` and `Total Charges`, and outlier stays.
+
+| Column Name | Data Type | Category | Description & Role in Analysis |
+| :--- | :--- | :--- | :--- |
+| `Age Group` | Categorical (`object`) | Demographic | Patient age bracket (`0 to 17`, `18 to 29`, `30 to 49`, `50 to 69`, `70 or Older`). Primary segment for Q1, Q2, and Q3. |
+| `Gender` | Categorical (`object`) | Demographic | Patient gender (`M`, `F`). Used for demographic profiling and subgroup checks. |
+| `Type of Admission` | Categorical (`object`) | Utilization | Admission category (`Emergency`, `Urgent`, `Elective`). Context for how patients enter inpatient care. |
+| `Emergency Department Indicator` | Categorical (`object`) | Utilization | Flags whether the discharge involved ED services (`Y` vs. `N`). Primary grouping variable for Q1. |
+| `CCS Diagnosis Description` | Categorical (`object`) | Clinical | Standardized diagnosis label; filtered to `SICKLE CELL ANEMIA` to isolate the target cohort. |
+| `APR Severity of Illness Description` | Categorical (`object`) | Clinical | Clinical severity tier (`Minor`, `Moderate`, `Major`, `Extreme`). Measures illness acuity across age and ED groups. |
+| `Patient Disposition` | Categorical (`object`) | Outcome | Discharge status (e.g., `Home or Self Care`, `Skilled Nursing Facility`, `Expired`). Tracks clinical outcomes. |
+| `Length of Stay` | Numerical (cast from `object`) | Utilization | Total inpatient days from admission to discharge. Key resource-demand metric for Q1 and Q3. |
+| `Total Charges` | Numerical (`float64`) | Financial | Total billed hospital charges (USD) for the stay. Key pricing metric for Q1, Q2, and Q3. |
+| `Total Costs` | Numerical (`float64`) | Financial | Estimated total hospital costs (USD) to deliver care. Paired with `Total Charges` in Q2 to evaluate cost-to-charge gaps. |
 
 ## 3. Key Business Questions
-1. **Group comparison:** How does [metric] compare across [segment A vs. segment B]?
-2. **Relationship:** What is the relationship between [variable X] and [variable Y]?
-3. **Trend / driver:** How does [outcome] change over [time / category]?
+1. **Emergency Department vs. Non-ED Resource Demand:** Among **Sickle Cell Anemia** discharges (9,308 rows), how do `Total Charges`, `Total Costs`, and `Length of Stay` compare between stays with an `Emergency Department Indicator` (`Y`) versus non-ED admissions across `Age Group` brackets, to guide ED and inpatient staffing buffers?
+2. **Cost vs. Charges Margin & Pricing Alignment:** Within the **Sickle Cell Anemia** cohort, how does the relationship between `Total Costs` and `Total Charges` vary across `Age Group` segments (and optionally hospital facilities), and where do cost-to-charge gaps highlight pricing or reimbursement blind spots?
+3. **Age-Group Severity & Resource Allocation:** How do `Length of Stay`, `APR Severity of Illness Description`, and `Total Charges` shift across `Age Group` brackets (`0 to 17`, `18 to 29`, `50 to 69`, and `70 or Older`) for **Sickle Cell Anemia** patients, and where should age-targeted care coordination be focused?
 
 ## 4. Capstone Progress Tracker
-- [x] **Session 101:** GitHub repository, README.md, and Google Colab set up
-- [ ] **Sessions 5 to 7:** Dataset chosen, business questions, cleaning and EDA notebook
-- [ ] **Sessions 8 to 10:** Descriptive statistics and hypothesis tests
-- [ ] **Sessions 13 to 15:** Charts, segmentation, and BI dashboard link
-- [ ] **Sessions 17 to 18:** Executive recommendations and final polish
+* [x] **Session 101:** GitHub repository, `README.md`, and Google Colab set up
+* [ ] **Sessions 5 to 7:** Dataset chosen, business questions, cleaning and EDA notebook
+* [ ] **Sessions 8 to 10:** Descriptive statistics and hypothesis tests
+* [ ] **Sessions 13 to 15:** Charts, segmentation, and BI dashboard link
+* [ ] **Sessions 17 to 18:** Executive recommendations and final polish
 
 ## 5. Tools & Technologies Used
-* **Python (Google Colab):** pandas, numpy, seaborn, matplotlib, scipy, scikit-learn
+* **Python (Google Colab):** `pandas`, `numpy`, `seaborn`, `matplotlib`, `scipy`, `scikit-learn`
 * **Other tools:** SQL, R / Posit Cloud, Looker Studio
 * **Version control:** GitHub ([@shatrill](https://github.com/shatrill))
 
 ## 6. Key Findings & Visuals
-*(Add bullet insights and embedded .png charts in Sessions 8 to 15.)*
+*(Add bullet insights and embedded `.png` charts in Sessions 8 to 15.)*
 
 ## 7. Executive Recommendations
 *(Add 3 data-backed actions in Sessions 17 to 18.)*
-
-
-# data_analytics
-5 Decision-Driven Business Questions for Encounter Chains & Clinical Care
-Linking encounter_id to previous_encounter_id across patient_id lets you trace multi-visit episodes—separating index admissions, 30-day readmissions, and multi-hop repeat chains—alongside vitals, prescriptions, length of stay, and billing:
-Discharge Vitals & 30-Day Readmission Risk: Among index encounters that link to a subsequent encounter_id within 30 days (previous_encounter_id chain) versus single non-readmitted encounters, how do final recorded vitals and length of stay differ by clinical condition, and which vital-sign thresholds should trigger a mandatory discharge-readiness hold or transition-care call?
-Prescription Changes Across Readmission Chains: When comparing prescriptions on an initial encounter against those on a linked 30-day readmission encounter for the same patient_id, how do medication adjustments, dosage/regimen shifts, or adherence gaps relate to repeat readmissions, and where should clinical pharmacist medication reconciliation be prioritized before discharge?
-Multi-Hop Repeat Encounters vs. One-Off Readmissions: How do clinical profiles (vitals, diagnoses, and initial length of stay) and cumulative billing differ between patients with a single 30-day readmission versus patients with 2 or more chained readmissions, and what criteria should enroll patients into intensive longitudinal care management?
-Time-to-Readmission & Care-Gap Windows: Across linked encounter pairs, how does the gap in days between prior discharge and subsequent admission vary by primary condition, vitals trajectory, and prescribed follow-up therapy, and which cohorts need outreach within 72 hours rather than 7 days after discharge?
-Episode Cost & Care-Model Prioritization: When summing billing amounts across complete previous_encounter_id chains versus standalone encounters, which clinical conditions and readmission pathways account for the largest share of avoidable multi-visit spend, and where does investing in post-discharge care coordination yield the highest financial and clinical return?
-
