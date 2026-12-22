@@ -48,8 +48,13 @@ This capstone project analyzes inpatient hospital discharges for **Sickle Cell A
 * **Other tools:** SQL, R / Posit Cloud, Looker Studio
 * **Version control:** GitHub ([@shatrill](https://github.com/shatrill))
 
-## 6. Key Findings & Visuals
-*(Add bullet insights and embedded `.png` charts in Sessions 8 to 15.)*
+## 6. Key Findings & Visuals (SICKLE CELL ANEMIA COHORT) 
+1. Cohort volume: 9,308 discharges | ED-linked share: 83.8%
+2. Baseline utilization: Median LOS = 4.0 days | Median Charges = $15,757 | Median Costs = $6,836
+3. Pricing alignment: Median Cost-to-Charge Ratio = 0.40
+4. Highest median charge age bracket: 70 or Older
+
+Saved PNG charts in capstone_charts/: ['01_cohort_distributions.png', '02_ed_vs_non_ed_charges.png', '03_costs_vs_charges_scatter.png', '04_age_severity_and_los.png']
 
 ## 7. Executive Recommendations
 *(Add 3 data-backed actions in Sessions 17 to 18.)*
